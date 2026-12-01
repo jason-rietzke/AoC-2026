@@ -1,0 +1,11 @@
+[workspace]
+resolver = "3"
+members = ["aoc", "aoc-macros", "runner", "day*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+aoc = { path = "aoc" }
+aoc-macros = { path = "aoc-macros" }
