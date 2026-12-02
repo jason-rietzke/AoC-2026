@@ -31,7 +31,8 @@ fn part2(input: &str) -> u32 {
 
     let mut dist_sum: u32 = 0;
     let mut prev_color = 0;
-    for step in 0..6u8 {
+    for step in [0u8, 5, 4, 3, 2, 1] {
+        // R V B G Y O
         let v = collection[step as usize];
         if v > 0 {
             dist_sum += distance(&prev_color, &step) as u32;
