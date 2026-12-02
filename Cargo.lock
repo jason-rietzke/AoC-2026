@@ -21,6 +21,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "day02"
+version = "0.1.0"
+dependencies = [
+ "aoc",
+]
+
+[[package]]
 name = "runner"
 version = "0.1.0"
 dependencies = [
