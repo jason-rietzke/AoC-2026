@@ -9,7 +9,6 @@ struct Collection {
     counts: Vec<i16>,
 }
 
-#[timed]
 fn part1(input: &str) -> i64 {
     let lines = parse(input);
     let mut collection = collect(&lines);
@@ -17,7 +16,6 @@ fn part1(input: &str) -> i64 {
     collection.values[..3].iter().map(|&v| v as i64).product()
 }
 
-#[timed]
 fn part2(input: &str) -> i64 {
     let lines = parse(input);
     let mut collection = collect(&lines);

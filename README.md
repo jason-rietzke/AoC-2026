@@ -8,19 +8,20 @@ Welcome to my Advent of Code 2026 solutions! This repository contains my attempt
 - **Threads:** 32
 - **OS:** Arch Linux (kernel 7.2.14-arch1-1)
 - **Rust:** `rustc 1.88.0 (6b00bc388 2025-06-23)`
-- **Runs:** best of 100 per day
+- **Runs:** best of 20 per day
 
 ## 🏃 Performance Results
 
 All solutions are implemented in Rust and compiled with `--release` optimizations. Every day is timed by the harness in [`aoc/`](aoc/src/lib.rs): reading the input, each part, and every function annotated with `#[timed]` are measured separately.
 
-**⭐ 4 stars · ⏱️ 86.97 µs total** (harness) · 3.03 ms wall time incl. process startup
+**⭐ 6 stars · ⏱️ 911.73 µs total** (harness) · 5.37 ms wall time incl. process startup
 
 | Day | ⭐ | Read input | Part 1 | Part 2 | Total | Process | Relative |
 |:---|:--:|---:|---:|---:|---:|---:|:---|
-| [Day 1](#day-1) | ⭐⭐ | 6.35 µs | 38.61 µs | 32.82 µs | **79.53 µs** | 1.54 ms | `████████████` |
-| [Day 2](#day-2) | ⭐⭐ | 4.56 µs | 652 ns | 511 ns | **7.43 µs** | 1.49 ms | `█▏          ` |
-| **Total** | **4** | 10.91 µs | 39.27 µs | 33.33 µs | **86.97 µs** | 3.03 ms | |
+| [Day 1](#day-1) | ⭐⭐ | 7.00 µs | 39.17 µs | 33.31 µs | **81.39 µs** | 1.54 ms | `█▏          ` |
+| [Day 2](#day-2) | ⭐⭐ | 4.92 µs | 651 ns | 501 ns | **7.83 µs** | 1.50 ms | `▏           ` |
+| [Day 3](#day-3) | ⭐⭐ | 10.79 µs | 102.24 µs | 707.33 µs | **822.52 µs** | 2.32 ms | `████████████` |
+| **Total** | **6** | 22.71 µs | 142.07 µs | 741.14 µs | **911.73 µs** | 5.37 ms | |
 
 *Total* is measured inside the binary (read input + all parts), *Process* is the wall time of the whole process including startup.
 
@@ -30,16 +31,16 @@ The 10 most expensive spans by *self* time (time not covered by nested timed fun
 
 | Day | Span | Calls | Self | Total | % of day |
 |:---|:---|---:|---:|---:|---:|
-| [Day 1](#day-1) | `part 1 › sort` | 1 | 18.72 µs | 18.72 µs | 23.5% |
-| [Day 1](#day-1) | `part 1 › parse` | 1 | 16.23 µs | 16.23 µs | 20.4% |
-| [Day 1](#day-1) | `part 2 › sort` | 1 | 16.06 µs | 16.06 µs | 20.2% |
-| [Day 1](#day-1) | `part 2 › parse` | 1 | 15.30 µs | 15.30 µs | 19.2% |
-| [Day 1](#day-1) | `read input` | 1 | 6.35 µs | 6.35 µs | 8.0% |
-| [Day 2](#day-2) | `read input` | 1 | 4.56 µs | 4.56 µs | 61.3% |
-| [Day 1](#day-1) | `part 1 › collect` | 1 | 2.18 µs | 2.18 µs | 2.7% |
-| [Day 1](#day-1) | `part 1` | 1 | 1.48 µs | 38.61 µs | 1.9% |
-| [Day 1](#day-1) | `part 2 › collect` | 1 | 972 ns | 972 ns | 1.2% |
-| [Day 2](#day-2) | `part 1` | 1 | 652 ns | 652 ns | 8.8% |
+| [Day 3](#day-3) | `part 2` | 1 | 684.61 µs | 707.33 µs | 83.2% |
+| [Day 3](#day-3) | `part 1` | 1 | 102.04 µs | 102.24 µs | 12.4% |
+| [Day 3](#day-3) | `part 2 › tree_positions` | 1 | 22.56 µs | 22.56 µs | 2.7% |
+| [Day 1](#day-1) | `part 1 › sort` | 1 | 19.50 µs | 19.50 µs | 24.0% |
+| [Day 1](#day-1) | `part 2 › sort` | 1 | 16.49 µs | 16.49 µs | 20.3% |
+| [Day 1](#day-1) | `part 1 › parse` | 1 | 16.22 µs | 16.22 µs | 19.9% |
+| [Day 1](#day-1) | `part 2 › parse` | 1 | 15.30 µs | 15.30 µs | 18.8% |
+| [Day 3](#day-3) | `read input` | 1 | 10.79 µs | 10.79 µs | 1.3% |
+| [Day 1](#day-1) | `read input` | 1 | 7.00 µs | 7.00 µs | 8.6% |
+| [Day 2](#day-2) | `read input` | 1 | 4.92 µs | 4.92 µs | 62.9% |
 
 ## 📅 Days
 
@@ -54,18 +55,18 @@ Part 2: 151461720
 
 ```
 function       total     self  calls  avg  min  max      %
-read input   6.35 µs               1                  8.0%
-part 1      38.61 µs  1.48 µs      1                 48.6%
-├─ parse    16.23 µs               1                 20.4%
-├─ collect   2.18 µs               1                  2.7%
-└─ sort     18.72 µs               1                 23.5%
-part 2      32.82 µs   491 ns      1                 41.3%
-├─ parse    15.30 µs               1                 19.2%
-├─ collect    972 ns               1                  1.2%
-└─ sort     16.06 µs               1                 20.2%
+read input   7.00 µs               1                  8.6%
+part 1      39.17 µs  1.55 µs      1                 48.1%
+├─ parse    16.22 µs               1                 19.9%
+├─ collect   1.90 µs               1                  2.3%
+└─ sort     19.50 µs               1                 24.0%
+part 2      33.31 µs   541 ns      1                 40.9%
+├─ parse    15.30 µs               1                 18.8%
+├─ collect    982 ns               1                  1.2%
+└─ sort     16.49 µs               1                 20.3%
 ```
 
-*Total: 79.53 µs · Process: 1.54 ms · Input: 7.9 KiB · Instrumentation ≈ 432 ns (9 spans × 48 ns)*
+*Total: 81.39 µs · Process: 1.54 ms · Input: 7.9 KiB · Instrumentation ≈ 432 ns (9 spans × 48 ns)*
 
 ### Day 2
 
@@ -73,17 +74,38 @@ part 2      32.82 µs   491 ns      1                 41.3%
 
 ```
 Part 1: 3756
-Part 2: 6233
+Part 2: 6247
 ```
 
 ```
 function      total  self  calls  avg  min  max      %
-read input  4.56 µs            1                 61.3%
-part 1       652 ns            1                  8.8%
-part 2       511 ns            1                  6.9%
+read input  4.92 µs            1                 62.9%
+part 1       651 ns            1                  8.3%
+part 2       501 ns            1                  6.4%
 ```
 
-*Total: 7.43 µs · Process: 1.49 ms · Input: 1.0 KiB · Instrumentation ≈ 144 ns (3 spans × 48 ns)*
+*Total: 7.83 µs · Process: 1.50 ms · Input: 1.0 KiB · Instrumentation ≈ 144 ns (3 spans × 48 ns)*
+
+### Day 3
+
+[Puzzle](https://adventofcode.com/2026/day/3) · [Solution](day03/src/main.rs)
+
+```
+Part 1: 306
+Part 2: 1254
+```
+
+```
+function               total       self  calls  avg  min  max      %
+read input          10.79 µs                 1                  1.3%
+part 1             102.24 µs  102.04 µs      1                 12.4%
+└─ parse              200 ns                 1                  0.0%
+part 2             707.33 µs  684.61 µs      1                 86.0%
+├─ parse              150 ns                 1                  0.0%
+└─ tree_positions   22.56 µs                 1                  2.7%
+```
+
+*Total: 822.52 µs · Process: 2.32 ms · Input: 19.6 KiB · Instrumentation ≈ 288 ns (6 spans × 48 ns)*
 
 ## 🛠️ Building and Running
 
@@ -128,4 +150,4 @@ Each day's solution is organized in its own workspace member with:
 
 ---
 
-*Last updated: 2026-12-02 17:36:43*
+*Last updated: 2026-12-03 22:05:28*
